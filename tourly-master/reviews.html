@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Feedback</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/reviews.css" />
+</head>
+
+<body>
+  <div class="stepContainer">
+    <div class="steps">
+      <div class="step"><span>Hello!</span></div>
+      <div class="step"><span>Rating</span></div>
+      <div class="step"><span>Feedback</span></div>
+    </div>
+
+    <div class="line"><div class="progress"></div></div>
+
+    <div class="slider-ctr">
+      <form>
+        <!-- Step 1 -->
+        <div class="slider-form active">
+          <h2>Hey there 👋</h2>
+          <p>We’d love to know your experience.</p>
+          <input type="text" class="name" placeholder="Enter your name" />
+          <button class="next">Next Step</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="slider-form">
+          <h2>How was your experience?</h2>
+          <div class="label-ctr">
+            <label class="radio">
+              <input type="radio" value="Excellent" name="condition" />
+              <div class="emot happy"><i class="fa-solid fa-face-grin-hearts"></i></div>
+              <span>Excellent</span>
+            </label>
+
+            <label class="radio">
+              <input type="radio" value="Good" name="condition" />
+              <div class="emot neutral"><i class="fa-solid fa-face-smile"></i></div>
+              <span>Good</span>
+            </label>
+
+            <label class="radio">
+              <input type="radio" value="Bad" name="condition" />
+              <div class="emot sad"><i class="fa-solid fa-face-frown"></i></div>
+              <span>Bad</span>
+            </label>
+          </div>
+          <button class="next">Next Step</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="slider-form">
+          <h2>Thank you, <span class="yourname">Guest</span> 💬</h2>
+          <p>We’d love to hear more from you.</p>
+          <textarea class="feedback" placeholder="Share your thoughts..."></textarea>
+          <br />
+          <a class="reset" href="#">Submit</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay"></div>
+  <div class="thank-popup">
+    <h2>Thank You! 🎉</h2>
+    <p>Your response has been recorded.</p>
+    <div class="summary" style="margin-top:10px;"></div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <!-- Custom JS -->
+  <script src="assets/js/reviews.js"></script>
+</body>
+</html>

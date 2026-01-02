@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1d2671, #c33764);
+   background-image: url("../images/img4.png");
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Glassmorphism Container */
+.stepContainer {
+  width: 90%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  padding: 40px 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  color: #fff;
+  position: relative;
+  animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Steps Progress */
+.steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.steps span {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.line {
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 6px;
+  width: 0%;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  transition: width 0.5s ease;
+}
+
+/* Form Animation */
+.slider-form {
+  display: none;
+  animation: fadeIn 0.7s ease forwards;
+}
+
+.slider-form.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inputs */
+input[type="text"], textarea {
+  width: 85%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  margin-top: 20px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+input:focus, textarea:focus {
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+}
+
+/* Buttons */
+button, .reset {
+  margin-top: 30px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  padding: 12px 35px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 150, 255, 0.3);
+}
+
+button:hover, .reset:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 200, 255, 0.4);
+}
+
+/* Rating Emojis */
+.label-ctr {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.radio {
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.radio:hover {
+  transform: scale(1.1);
+}
+
+.radio input {
+  display: none;
+}
+
+.emot {
+  font-size: 2.3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 70px;
+  height: 70px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  background: rgba(255,255,255,0.2);
+}
+
+.radio input:checked + .emot {
+  border-color: #00c6ff;
+  background: rgba(0, 255, 255, 0.15);
+  transform: scale(1.25) rotate(5deg);
+}
+
+.radio span {
+  font-size: 0.9rem;
+  color: #fff;
+  display: block;
+  margin-top: 8px;
+}
+
+/* Popup */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.thank-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(255,255,255,0.15);
+  padding: 50px 35px;
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  text-align: center;
+  color: #fff;
+  z-index: 10;
+  transition: all 0.4s ease;
+}
+
+.thank-popup.active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.thank-popup h2 {
+  color: #00c6ff;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 480px) {
+  .stepContainer {
+    padding: 25px 15px;
+  }
+
+  .label-ctr {
+    gap: 15px;
+  }
+
+  .emot {
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+}
